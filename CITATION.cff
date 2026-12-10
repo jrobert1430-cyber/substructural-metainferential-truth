@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Substructural Metainferential Truth (ST_n / TS_n) and Transparent Truth Revenge Boundaries in Lean 4"
+message: "If you use this formalization or verifier, please cite it as below."
+type: software
+authors:
+  - family-names: Roberts
+    given-names: Josh
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-10"
+keywords:
+  - lean4
+  - substructural-logic
+  - strict-tolerant
+  - metainferential-logic
+  - transparent-truth
+  - liar-paradox
+  - curry-paradox
+  - formal-verification
