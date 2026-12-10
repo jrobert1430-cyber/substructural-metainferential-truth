@@ -6,8 +6,10 @@ authors:
   - family-names: Roberts
     given-names: Josh
 license: MIT
-version: "0.1.0"
+version: "1.0.0"
+doi: "10.5281/zenodo.25070926"
 date-released: "2026-12-10"
+repository-code: "https://github.com/jrobert1430-cyber/substructural-metainferential-truth"
 keywords:
   - lean4
   - substructural-logic

@@ -1,5 +1,7 @@
 # Substructural Metainferential Truth (`ST_n` / `TS_n`) & Transparent Truth Revenge Boundaries
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070926.svg)](https://doi.org/10.5281/zenodo.25070926)
+
 Standalone, `Init`-only **Lean 4.36.0** formalization and zero-dependency Python verifier establishing the exact metainferential and proof-theoretic boundaries of **Strict-Tolerant (`ST_n` / `TS_n`)** and **Contraction-Free (`CF_T`)** transparent truth theories.
 
 ## Philosophical Explication (In Words)
