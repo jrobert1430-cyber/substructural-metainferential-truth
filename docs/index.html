@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Substructural Metainferential Truth (ST_n / TS_n) &amp; Revenge Boundaries</title>
+  <meta name="description" content="Standalone Init-only Lean 4.36.0 formalization (41 audited theorems, 0 sorry) and zero-dependency Python verifier for Strict-Tolerant (ST_n/TS_n) and Contraction-Free (CF_T) transparent truth theories.">
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --danger: #f87171;
+      --ok: #4ade80;
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin: 36px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      color: #f8fafc;
+    }
+    p, li { color: var(--text); }
+    .lead {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin: 22px 0;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .stat .k { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat .v { font-size: 1.4rem; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+    .stat .v.bad { color: var(--danger); }
+    .stat .v.good { color: var(--ok); }
+    .stat .v.accent { color: var(--accent); }
+    .stat .s { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    figure {
+      margin: 26px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; padding: 0 4px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 24px;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { background: #172033; color: #cbd5e1; font-weight: 600; }
+    td.center, th.center { text-align: center; }
+    tr:last-child td { border-bottom: none; }
+    .pill-bad { color: var(--danger); font-weight: 600; }
+    .pill-good { color: var(--ok); font-weight: 600; }
+    .pill-muted { color: var(--muted); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: #1e293b;
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: #e2e8f0;
+    }
+    pre {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+    }
+    pre code { background: none; padding: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0 24px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+    }
+    .btn:hover { background: #263449; text-decoration: none; }
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Lean 4.36.0 (Init-Only) &amp; Zero-Dependency Verifier</div>
+  <h1>Substructural Metainferential Truth (<code>ST_n</code> / <code>TS_n</code>) &amp; Revenge Boundaries</h1>
+  <p class="lead">Machine-checked metainferential separations, universal Nmatrix internal-validity impossibility, and dual sequent calculi for transparent truth — with zero Mathlib, zero <code>sorry</code>, and zero custom axioms.</p>
+
+  <div class="links">
+    <a class="btn" href="https://github.com/jrobert1430-cyber/substructural-metainferential-truth">GitHub Repository</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/substructural-metainferential-truth/blob/main/lean/SubstructuralTruth.lean">SubstructuralTruth.lean</a>
+    <a class="btn" href="https://github.com/jrobert1430-cyber/substructural-metainferential-truth/blob/main/verify.py">verify.py</a>
+    <a class="btn" href="https://doi.org/10.5281/zenodo.25070926">Zenodo DOI</a>
+  </div>
+
+  <div class="callout">
+    <strong>Plain-English Bottom Line:</strong> You can preserve every classical inference over paradox-free formulas alongside a fully transparent truth predicate (<code>T(⌜φ⌝) ⊣⊢ φ</code>), but you cannot keep <em>both</em> unrestricted transitivity (<strong>Cut</strong>) and unrestricted premise reuse (<strong>Contraction</strong>) at the same semantic level without collapsing into <code>⊢ ⊥</code>. Alternating Strict-Tolerant levels (<code>ST_{n+1} = TS_n / ST_n</code>) recovers classical metainferences up to level <code>n</code> while pushing Cut failure strictly to <code>n + 1</code>, and internalizing validity triggers universal revenge across <em>all</em> value spaces unless Capture remains tolerant.
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="k">Lean 4.36.0 Audit</div>
+      <div class="v good">41 theorems</div>
+      <div class="s">0 sorry · ⊆ {propext, Quot.sound}</div>
+    </div>
+    <div class="stat">
+      <div class="k">Nmatrix Revenge Search</div>
+      <div class="v bad">0 / 45 models</div>
+      <div class="s">3-/4-val exhaustive · Z3 UNSAT (N=3,4,5)</div>
+    </div>
+    <div class="stat">
+      <div class="k">CF_T Potential Barrier</div>
+      <div class="v accent">S(Γ ⊢ Δ) ≥ 2</div>
+      <div class="s">L,L ⊢ provable · L ⊢ unprovable (S=1)</div>
+    </div>
+    <div class="stat">
+      <div class="k">Pure TS_1 Valid Seqs</div>
+      <div class="v bad">0 sequents</div>
+      <div class="s">ST_n ≡ CL_n on safe fragment (∀ n)</div>
+    </div>
+  </div>
+
+  <figure>
+    <img src="overview.svg" alt="Overview of ST_n/TS_n metainferential hierarchy, internal validity revenge vs. stratified consistency, and dual sequent calculi ST_T and CF_T">
+    <figcaption><strong>Architecture &amp; Exact Boundaries:</strong> <strong>Left:</strong> Level-1 control matrix and infinite Ascending Cut Escape across all finite <code>n : Nat</code>. <strong>Middle:</strong> Level-collapsed Strict Capture collapses unconditionally across any matrix or Nmatrix (<code>→ False</code>), whereas Tolerant Capture stays consistent on <code>K3</code>. <strong>Right:</strong> Dual sequent calculi <code>ST_T</code> (cut-free, classical on T-free) and <code>CF_T</code> (contraction-free with unrestricted Cut, governed by the Łukasiewicz <code>L3</code> multiplicity-2 barrier).</figcaption>
+  </figure>
+
+  <h2>1. Pillar A: Metainferential Hierarchy &amp; Level-1 Controls</h2>
+  <p>Over Strong Kleene <code>K3 = {F, M, T}</code>, recursive Barrio–Pailos–Szmuc alternation (<code>ST_{n+1} = TS_n / ST_n</code>, <code>TS_{n+1} = ST_n / TS_n</code>) coincides identically with classical logic <code>CL_n</code> on all paradox-free metainferences (<code>st_cl_coincidence_all_levels</code>), while pure constant-free <code>TS_1</code> validates zero sequents (<code>ts1_empty_pure</code>). At every finite stratum <code>k = n + 1 ≥ 1</code>, Meta-Explosion and Meta-Cut separate <code>ST_{n+2}</code> from local <code>ST_{n+1} / ST_{n+1}</code>.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>Level-1 Sequent / Witness</th>
+        <th class="center">CL</th>
+        <th class="center">K3</th>
+        <th class="center">LP</th>
+        <th class="center">ST_1</th>
+        <th class="center">TS_1</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Id</code> (<code>p ⊢ p</code>)</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-bad">NO</td>
+      </tr>
+      <tr>
+        <td><code>LEM</code> (<code>⊢ p ∨ ¬p</code>)</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-bad">NO</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-bad">NO</td>
+      </tr>
+      <tr>
+        <td><code>EFQ</code> (<code>p, ¬p ⊢ q</code>) &amp; <code>MatMP</code> (<code>p, p → q ⊢ q</code>)</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-bad">NO</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-bad">NO</td>
+      </tr>
+      <tr>
+        <td><code>Bot_L</code> (<code>⊥ ⊢</code>)</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+      </tr>
+      <tr>
+        <td><code>Empty</code> (<code>⊢</code>)</td>
+        <td class="center pill-bad">NO</td>
+        <td class="center pill-bad">NO</td>
+        <td class="center pill-bad">NO</td>
+        <td class="center pill-bad">NO</td>
+        <td class="center pill-bad">NO</td>
+      </tr>
+      <tr>
+        <td><code>Liar_Pos</code> (<code>⊢ λ</code>)</td>
+        <td class="center pill-muted">N/A</td>
+        <td class="center pill-bad">NO</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-bad">NO</td>
+      </tr>
+      <tr>
+        <td><code>Liar_Neg</code> (<code>λ ⊢</code>)</td>
+        <td class="center pill-muted">N/A</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-bad">NO</td>
+        <td class="center pill-good">YES</td>
+        <td class="center pill-bad">NO</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Internal Validity Revenge vs. Stratified Immunity</h2>
+  <ul>
+    <li><strong>Universal Level-Collapsed Impossibility (<code>level_collapsed_val_impossible</code>):</strong> Over <em>any</em> semantic value space <code>V</code> (deterministic matrix or non-deterministic Nmatrix of arbitrary cardinality) with <code>S ⊆ T</code>, an internal validity predicate satisfying level-collapsed Strict Capture (<code>ST-valid(x, y) ⇒ Val(x, y) ∈ S</code>), ST-Detachment, and a Validity-Curry fixed point (<code>c ∈ Val(c, ⊥)</code>) implies <code>False</code>. Exhaustive Python checking confirms <code>0 / 45</code> valid 3- and 4-valued Nmatrix configurations, and Z3 returns <code>unsat</code> for <code>N = 3, 4, 5</code>.</li>
+    <li><strong>Stratified Tolerant-Capture Consistency (<code>stratified_val_consistent</code>):</strong> Keeping Capture tolerant (<code>K3.isTol</code>) while Detachment requires strict premises (<code>K3.isStrict</code>) yields a non-trivial consistent model on <code>K3</code> via <code>k3Imp</code> with explicit Validity-Curry fixed point <code>M</code> (<code>k3Imp .M .F = .M</code>).</li>
+  </ul>
+
+  <h2>3. Pillar B: Dual Transparent Truth Sequent Calculi</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Calculus</th>
+        <th>Structural Rules Kept / Dropped</th>
+        <th>Semantic Soundness / Completeness</th>
+        <th>Liar &amp; Curry Boundary</th>
+        <th>Collapse Trigger</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong><code>ST_T</code></strong> (Ripley 2012)</td>
+        <td>Keeps Contraction; drops <code>Cut</code></td>
+        <td>Sound in <code>K3</code>; complete &amp; conservative over <code>CL</code> on <code>T</code>-free fragment</td>
+        <td>Derives <code>⊢ L, L ⊢, ⊢ K, K ⊢</code>; non-explosive (<code>⊬, ⊬ ⊥</code>)</td>
+        <td class="pill-bad">+ Cut (Liar or Curry) ⇒ <code>⊢</code> &amp; <code>⊢ ⊥</code></td>
+      </tr>
+      <tr>
+        <td><strong><code>CF_T</code></strong> (Mult. Zardini 2011)</td>
+        <td>Keeps unrestricted <code>Cut</code> &amp; mult. LEM (<code>p ⅋ ¬p</code>); drops Contraction</td>
+        <td>Exact integer Łukasiewicz potential <code>S(Γ ⊢ Δ) ≥ 2</code> on <code>L3 = {0, 1, 2}</code></td>
+        <td><code>L,L ⊢</code>, <code>⊢ L,L</code>, <code>K,K ⊢</code> provable (<code>S ≥ 2</code>); single-copy <code>L ⊢</code>, <code>⊢ L</code>, <code>K ⊢</code> unprovable (<code>S = 1</code>)</td>
+        <td class="pill-bad">+ Contraction (Curry or Liar) ⇒ <code>⊢</code> &amp; <code>⊢ ⊥</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Assumptions, Verification &amp; How to Challenge / Reproduce</h2>
+  <ul>
+    <li><strong>Kernel &amp; Axiom Hygiene:</strong> All 41 audited theorems in <a href="https://github.com/jrobert1430-cyber/substructural-metainferential-truth/blob/main/lean/SubstructuralTruth.lean"><code>lean/SubstructuralTruth.lean</code></a> compile with <code>ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 lean -DwarningAsError=true</code> using <code>Init</code> only, zero Mathlib, zero <code>sorry</code>, zero <code>native_decide</code>, and axioms strictly <code>⊆ {propext, Quot.sound}</code>.</li>
+    <li><strong>Language &amp; Fragment Scope:</strong> Self-reference is encoded directly via <code>Form</code>, <code>Name</code>, and <code>Name.decode</code> (<code>quote</code>, <code>liar</code>, <code>curry</code>). <code>CFDeriv</code> covers the multiplicative connectives (<code>⊗</code>, <code>⅋</code>, <code>⊸</code>) over <code>L3 = {0, 1, 2}</code>, omitting the additive lattice connectives (<code>&amp;</code>, <code>⊕</code>) of full Zardini (2011) <code>IKT</code>.</li>
+    <li><strong>What Would Falsify This:</strong> (a) Any <code>#print axioms</code> output outside <code>{propext, Quot.sound}</code>; (b) a 3-, 4-, or 5-valued matrix/Nmatrix satisfying Strict Capture, ST-Detachment, and <code>c ∈ Val(c, ⊥)</code>; or (c) a valid <code>STDeriv</code> (without Cut) or <code>CFDeriv</code> (without Contraction) derivation of <code>⊢</code> or <code>⊢ ⊥</code>.</li>
+  </ul>
+  <pre><code># Full verification (Python stdlib checks + 45-config Nmatrix + proof trees + Lean 4.36.0 #print axioms):
+python3 verify.py
+
+# Direct Lean 4.36.0 check:
+ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 lean -DwarningAsError=true lean/SubstructuralTruth.lean
+
+# Standalone Pillar B proof-tree verifier &amp; optional Z3 Pillar A search:
+python3 scripts/pillar_b_sequent_truth.py
+python3 scripts/pillar_a_metainferential_z3.py</code></pre>
+
+  <footer>
+    Formalized by Josh Roberts (<a href="https://doi.org/10.5281/zenodo.25070926">DOI: 10.5281/zenodo.25070926</a>) · Based on Cobreros, Égré, Ripley &amp; van Rooij (2012/2013), Ripley (2012), Zardini (2011), Barrio, Pailos &amp; Szmuc (2020), and Pailos &amp; Da Ré (2023).
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Substructural Metainferential Truth and Revenge Boundaries Overview</title>
+  <desc id="desc">Architecture and verified boundaries of ST_n/TS_n metainferential hierarchy, internal validity revenge impossibility vs. stratified consistency, and dual substructural sequent calculi ST_T and CF_T.</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .title { fill: #f8fafc; font-size: 18px; font-weight: 700; }
+      .subtitle { fill: #94a3b8; font-size: 11.5px; font-weight: 500; }
+      .card-title { fill: #f8fafc; font-size: 13px; font-weight: 700; }
+      .badge { font-size: 10px; font-weight: 700; letter-spacing: 0.04em; }
+      .label { fill: #cbd5e1; font-size: 11px; }
+      .muted { fill: #94a3b8; font-size: 10px; }
+      .th { fill: #94a3b8; font-size: 10px; font-weight: 700; }
+      .ok { fill: #4ade80; font-size: 10.5px; font-weight: 700; }
+      .bad { fill: #f87171; font-size: 10.5px; font-weight: 700; }
+      .cyan { fill: #38bdf8; }
+      .purple { fill: #a78bfa; }
+      .green { fill: #4ade80; }
+      .red { fill: #f87171; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="400" rx="12" fill="#0f172a"/>
+
+  <!-- Header -->
+  <text x="24" y="34" class="sans title">Substructural Metainferential Truth &amp; Revenge Boundaries</text>
+  <text x="24" y="53" class="sans subtitle">Lean 4.36.0 (Init-only · 41 theorems · 0 sorry · ⊆ {propext, Quot.sound}) &amp; Zero-Dep Python Verifier</text>
+  <rect x="756" y="20" width="180" height="24" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+  <text x="846" y="36" text-anchor="middle" class="mono badge cyan">ALL 41 THEOREMS VERIFIED</text>
+
+  <!-- PANEL 1 (Left): Pillar A — Metainferential Hierarchy (ST_n / TS_n) -->
+  <g transform="translate(24, 70)">
+    <rect width="292" height="296" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <rect width="292" height="4" rx="2" fill="#38bdf8"/>
+    <text x="14" y="26" class="sans card-title">1. Hierarchy ST<tspan baseline-shift="sub" font-size="9">n</tspan> / TS<tspan baseline-shift="sub" font-size="9">n</tspan> (K3)</text>
+    <text x="278" y="26" text-anchor="end" class="mono badge cyan">PILLAR A</text>
+
+    <!-- Level-1 Control Matrix -->
+    <rect x="14" y="38" width="264" height="114" rx="7" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="24" y="55" class="sans th">Level-1 Sequent</text>
+    <text x="148" y="55" text-anchor="middle" class="mono th">CL</text>
+    <text x="180" y="55" text-anchor="middle" class="mono th">K3</text>
+    <text x="212" y="55" text-anchor="middle" class="mono th">LP</text>
+    <text x="242" y="55" text-anchor="middle" class="mono th cyan">ST1</text>
+    <text x="268" y="55" text-anchor="middle" class="mono th">TS1</text>
+    <line x1="22" y1="62" x2="270" y2="62" stroke="#1e293b" stroke-width="1"/>
+
+    <text x="24" y="78" class="mono label">Id (p ⊢ p)</text>
+    <text x="148" y="78" text-anchor="middle" class="mono ok">✓</text>
+    <text x="180" y="78" text-anchor="middle" class="mono ok">✓</text>
+    <text x="212" y="78" text-anchor="middle" class="mono ok">✓</text>
+    <text x="242" y="78" text-anchor="middle" class="mono ok">✓</text>
+    <text x="268" y="78" text-anchor="middle" class="mono bad">✗</text>
+
+    <text x="24" y="98" class="mono label">LEM (⊢ p∨¬p)</text>
+    <text x="148" y="98" text-anchor="middle" class="mono ok">✓</text>
+    <text x="180" y="98" text-anchor="middle" class="mono bad">✗</text>
+    <text x="212" y="98" text-anchor="middle" class="mono ok">✓</text>
+    <text x="242" y="98" text-anchor="middle" class="mono ok">✓</text>
+    <text x="268" y="98" text-anchor="middle" class="mono bad">✗</text>
+
+    <text x="24" y="118" class="mono label">EFQ / MatMP</text>
+    <text x="148" y="118" text-anchor="middle" class="mono ok">✓</text>
+    <text x="180" y="118" text-anchor="middle" class="mono ok">✓</text>
+    <text x="212" y="118" text-anchor="middle" class="mono bad">✗</text>
+    <text x="242" y="118" text-anchor="middle" class="mono ok">✓</text>
+    <text x="268" y="118" text-anchor="middle" class="mono bad">✗</text>
+
+    <text x="24" y="140" class="sans muted">Pure TS1 constant-free valid:</text>
+    <text x="268" y="140" text-anchor="end" class="mono bad">0 seqs</text>
+
+    <!-- Ascending Cut Escape Box -->
+    <rect x="14" y="164" width="264" height="118" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="24" y="183" class="sans card-title" style="font-size:11.5px; fill:#38bdf8;">Ascending Cut Escape (∀ n : Nat)</text>
+    <text x="24" y="203" class="sans label">• Safe fragment: ST<tspan baseline-shift="sub" font-size="8">n</tspan> ≡ CL<tspan baseline-shift="sub" font-size="8">n</tspan> identically</text>
+    <text x="24" y="222" class="sans label">• Local lift ST<tspan baseline-shift="sub" font-size="8">n</tspan>/ST<tspan baseline-shift="sub" font-size="8">n</tspan> fails Meta-Cut &amp; Exp</text>
+    <text x="24" y="241" class="sans label">• ST<tspan baseline-shift="sub" font-size="8">n+1</tspan> = TS<tspan baseline-shift="sub" font-size="8">n</tspan>/ST<tspan baseline-shift="sub" font-size="8">n</tspan> recovers level n,</text>
+    <text x="32" y="256" class="sans label">pushes failure to n+1 (all finite n)</text>
+    <text x="24" y="274" class="sans muted">Global Liar: Pos<tspan baseline-shift="sub" font-size="8">n</tspan>(L), Neg<tspan baseline-shift="sub" font-size="8">n</tspan>(L) valid; Bot<tspan baseline-shift="sub" font-size="8">n</tspan> ✗</text>
+  </g>
+
+  <!-- PANEL 2 (Middle): Internal Validity Revenge vs Stratified Immunity -->
+  <g transform="translate(334, 70)">
+    <rect width="292" height="296" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <rect width="292" height="4" rx="2" fill="#a78bfa"/>
+    <text x="14" y="26" class="sans card-title">2. Internal Validity Val(A, B)</text>
+    <text x="278" y="26" text-anchor="end" class="mono badge purple">REVENGE</text>
+
+    <!-- Level-Collapsed Impossibility -->
+    <rect x="14" y="38" width="264" height="126" rx="7" fill="#0f172a" stroke="#f87171" stroke-width="1.2"/>
+    <text x="24" y="57" class="sans card-title" style="font-size:11.5px; fill:#f87171;">Level-Collapsed Strict Capture</text>
+    <text x="268" y="57" text-anchor="end" class="mono bad">→ False</text>
+    <text x="24" y="76" class="sans label">1. Capture: ST-valid(x,y) ⇒ Val(x,y) ∈ S</text>
+    <text x="24" y="94" class="sans label">2. Detachment: Val(x,y) ∈ S ∧ x ∈ S ⇒ y ∈ T</text>
+    <text x="24" y="112" class="sans label">3. vCurry fixed point: ∃ c ∈ Val(c, ⊥)</text>
+    <line x1="24" y1="124" x2="268" y2="124" stroke="#334155" stroke-width="1"/>
+    <text x="24" y="140" class="sans muted">Arbitrary V &amp; Nmatrix (∀ cardinality):</text>
+    <text x="24" y="155" class="mono bad">45 3-/4-val configs → 0 models (UNSAT)</text>
+
+    <!-- Stratified Immunity -->
+    <rect x="14" y="176" width="264" height="106" rx="7" fill="#0f172a" stroke="#4ade80" stroke-width="1.2"/>
+    <text x="24" y="195" class="sans card-title" style="font-size:11.5px; fill:#4ade80;">Stratified Tolerant Capture</text>
+    <text x="268" y="195" text-anchor="end" class="mono ok">CONSISTENT</text>
+    <text x="24" y="214" class="sans label">• Capture lands in Tolerant (Val ∈ T)</text>
+    <text x="24" y="232" class="sans label">• Detachment still requires Strict (Val ∈ S)</text>
+    <text x="24" y="250" class="sans label">• K3 model (k3Imp, c = M): non-trivial</text>
+    <text x="24" y="270" class="sans muted">Refusing M → T promotion blocks revenge</text>
+  </g>
+
+  <!-- PANEL 3 (Right): Pillar B — Dual Substructural Sequent Calculi -->
+  <g transform="translate(644, 70)">
+    <rect width="292" height="296" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+    <rect width="292" height="4" rx="2" fill="#4ade80"/>
+    <text x="14" y="26" class="sans card-title">3. Dual Sequent Calculi</text>
+    <text x="278" y="26" text-anchor="end" class="mono badge green">PILLAR B</text>
+
+    <!-- ST_T Box -->
+    <rect x="14" y="38" width="264" height="108" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="24" y="57" class="sans card-title" style="font-size:11.5px; fill:#38bdf8;">ST<tspan baseline-shift="sub" font-size="8">T</tspan> (Ripley 2012 · Cut-Free)</text>
+    <text x="268" y="57" text-anchor="end" class="mono ok">⊬, ⊬ ⊥</text>
+    <text x="24" y="76" class="sans label">• Keeps Contraction &amp; full T-free CL</text>
+    <text x="24" y="94" class="sans label">• Derives ⊢ L, L ⊢, ⊢ K, K ⊢ safely</text>
+    <text x="24" y="112" class="sans label">• Drops Cut → blocks chaining to ⊢ ⊥</text>
+    <text x="24" y="133" class="mono bad">+ Cut (Liar or Curry) ⇒ ⊢ &amp; ⊢ ⊥</text>
+
+    <!-- CF_T Box -->
+    <rect x="14" y="158" width="264" height="124" rx="7" fill="#0f172a" stroke="#4ade80" stroke-opacity="0.6" stroke-width="1"/>
+    <text x="24" y="177" class="sans card-title" style="font-size:11.5px; fill:#4ade80;">CF<tspan baseline-shift="sub" font-size="8">T</tspan> (Mult. L<tspan baseline-shift="sub" font-size="8">3</tspan> · Unrestricted Cut)</text>
+    <text x="268" y="177" text-anchor="end" class="mono ok">⊬, ⊬ ⊥</text>
+    <text x="24" y="196" class="sans label">• Keeps Cut, MP, and mult. LEM (p ⅋ ¬p)</text>
+    <text x="24" y="214" class="sans label">• Potential S(Γ⊢Δ) ≥ 2 on L<tspan baseline-shift="sub" font-size="8">3</tspan> = {0, 1, 2}:</text>
+    <text x="24" y="232" class="mono ok">L,L ⊢ | ⊢ L,L | K,K ⊢  (S ≥ 2)</text>
+    <text x="24" y="249" class="mono bad">L ⊢ | ⊢ L | K ⊢  unprovable (S=1)</text>
+    <text x="24" y="270" class="mono bad">+ Contraction (Curry/Liar) ⇒ ⊢ &amp; ⊢ ⊥</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="24" y="386" class="sans muted">Object Language: Form, Name, decode (T-L, T-R, quote, Liar, Curry) · Checked via python3 verify.py &amp; lean -DwarningAsError=true</text>
+  <text x="936" y="386" text-anchor="end" class="mono muted">DOI: 10.5281/zenodo.25070926</text>
+</svg>

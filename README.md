@@ -1,8 +1,25 @@
 # Substructural Metainferential Truth (`ST_n` / `TS_n`) & Transparent Truth Revenge Boundaries
 
+[![Live Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Report-38bdf8?style=flat-square&logo=github)](https://jrobert1430-cyber.github.io/substructural-metainferential-truth/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25070926.svg)](https://doi.org/10.5281/zenodo.25070926)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0%20(Init--only)-4ade80?style=flat-square)](lean/SubstructuralTruth.lean)
 
 Standalone, `Init`-only **Lean 4.36.0** formalization and zero-dependency Python verifier establishing the exact metainferential and proof-theoretic boundaries of **Strict-Tolerant (`ST_n` / `TS_n`)** and **Contraction-Free (`CF_T`)** transparent truth theories.
+
+> [!IMPORTANT]
+> **Plain-English Bottom Line:** You can keep classical logic's non-paradoxical laws *and* a fully transparent truth predicate (`T(⌜φ⌝) ⊣⊢ φ`), but you cannot keep *both* unrestricted transitivity (**Cut**) and unrestricted reuse (**Contraction**) at the same semantic level without collapsing into triviality (`⊢ ⊥`). Alternating Strict-Tolerant levels (`ST_{n+1} = TS_n / ST_n`) recovers classical metainferences up to level `n` while pushing Cut failure strictly to `n + 1`, and internalizing validity collapses unconditionally across *all* semantic value spaces unless Capture is kept tolerant.
+
+![Overview](figures/overview.svg)
+
+## Repository Architecture
+
+| Path | Role | Dependencies |
+| --- | --- | --- |
+| [`lean/SubstructuralTruth.lean`](lean/SubstructuralTruth.lean) | Complete `Init`-only formalization (1,891 lines, 41 audited theorems) | Lean `v4.36.0` (`Init` only) |
+| [`verify.py`](verify.py) | Independent verifier for K3/L3, `ST_1..ST_4`, 45-config Nmatrix check, proof trees, & `#print axioms` | Python stdlib + Lean `v4.36.0` |
+| [`scripts/pillar_a_metainferential_z3.py`](scripts/pillar_a_metainferential_z3.py) | Level-1 control matrix, `ST_1..ST_4` witness suite, & Z3 search over `N = 3, 4, 5` matrices/Nmatrices | `z3-solver` (optional) |
+| [`scripts/pillar_b_sequent_truth.py`](scripts/pillar_b_sequent_truth.py) | Standalone Pillar B checker for `ST_T`, `CF_T`, and all 4 explosion collapse proof trees | Python stdlib |
+| [`figures/overview.svg`](figures/overview.svg) | Architecture & boundary summary graphic (mirrored at [`docs/overview.svg`](docs/overview.svg)) | None |
 
 ## Philosophical Explication (In Words)
 
@@ -47,19 +64,32 @@ Over a single self-referential object language (`Form`, `Name`, `Name.decode`) w
    - **Sharp Contraction Collapse (`cfDerivContr_curry_explosion`, `cfDerivContr_liar_explosion`):** Adding Contraction derives `⊢` and `⊢ ⊥` via Negation-Free Transparent Curry (or Liar).
    - **Anti-Vacuity Witnesses:** `cfDeriv_lem_witness` (**multiplicative LEM** `⊢ p ⅋ ¬p`, contrasting with additive `p ⊕ ¬p` which fails in `Ł₃` at `v(p) = 1`), `cfDeriv_truth_lem_witness`, `cfDeriv_modus_ponens_witness`, `cfDeriv_cut_transitivity_witness`.
 
-## Quick Start
+## Assumptions, Verification & How to Challenge / Reproduce
+
+### Assumptions & Formalization Scope
+- **Kernel & Axiom Basis:** All 41 audited Lean theorems compile under `ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0` using only Lean's `Init` library (`⊆ {propext, Quot.sound}`, without `Classical.choice`, `Mathlib`, `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `partial`, or `admit`).
+- **Explicit Diagonal Fixed Points:** `Form`/`Name`/`Name.decode` models quotation (`Name.quote φ`) alongside explicit diagonal fixed-point names (`Name.liar`, `Name.curry`) rather than Gödel numbering over arithmetic.
+- **Multiplicative `CF_T` Fragment:** `CFDeriv` isolates the multiplicative connectives (`⊗`, `⅋`, `⊸`) interpreted over `L3 = {0, 1, 2}` (`M = 2`), omitting the additive lattice connectives (`&`, `⊕`) of full Zardini (2011) `IKT`.
+- **What Would Falsify or Break These Claims:**
+  1. Finding any `#print axioms` dependency outside `{propext, Quot.sound}` or any forbidden token in [`lean/SubstructuralTruth.lean`](lean/SubstructuralTruth.lean).
+  2. Constructing an N-valued matrix/Nmatrix (`0 ∉ T`, `(N - 1) ∈ S`, `S ⊆ T`) with level-collapsed Strict Capture, ST-Detachment, and a Validity-Curry fixed point (`c ∈ Val(c, ⊥)`) that passes Z3/Python exhaustion (`verify.py` / `scripts/pillar_a_metainferential_z3.py`).
+  3. Exhibiting a valid derivation in `STDeriv` or `CFDeriv` (without Cut or Contraction, respectively) reaching `[] ⊢ []` or `[] ⊢ [.bot]`, or violating `l3Potential ≥ 2` in `CFDeriv`.
+
+### Reproduce Locally
 
 ```bash
-# Zero-dependency verification (checks K3/L3 algebras, ST_1..ST_4, Nmatrix exhaustion,
-# proof trees, AND Lean 4.36.0 compilation + #print axioms hygiene):
+# 1. Zero-dependency verification (checks K3/L3 algebras, ST_1..ST_4, 45-config Nmatrix exhaustion,
+#    proof trees, AND Lean 4.36.0 compilation + #print axioms hygiene):
 python3 verify.py
 
-# Direct Lean 4.36.0 check:
+# 2. Direct Lean 4.36.0 check (standalone file, no Lake build required):
 ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 lean -DwarningAsError=true lean/SubstructuralTruth.lean
 
-# Optional Z3 exploration scripts (requires z3-solver):
-python3 scripts/pillar_a_metainferential_z3.py
+# 3. Standalone Pillar B proof-tree & potential verifier (Python stdlib only):
 python3 scripts/pillar_b_sequent_truth.py
+
+# 4. Optional Z3 exploration over N = 3, 4, 5 matrices & Nmatrices (requires z3-solver):
+python3 scripts/pillar_a_metainferential_z3.py
 ```
 
 ## Practical Significance
